@@ -121,7 +121,7 @@ export default function RootLayout({
               var el = e.target.closest('a[href*="wa.me"]');
               if (el) {
                 gtag('event', 'whatsapp_click', {
-                  event_category: 'conversion',
+                  event_category: 'contact',
                   event_label: 'whatsapp'
                 });
               }

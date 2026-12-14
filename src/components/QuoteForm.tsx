@@ -16,18 +16,13 @@ export default function QuoteForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    ;(window as any).gtag?.('event', 'quote_submit', { 
-      event_category: 'conversion',
-      event_label: formData.product,
-      product: formData.product,
-      length: formData.length
-    })
-    ;(window as any).gtag?.('event', 'form_submit', {
-      event_category: 'conversion',
+    // Opening WhatsApp is an enquiry attempt, not a delivered form submission.
+    ;(window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'whatsapp_click', {
+      event_category: 'contact',
       event_label: 'quote_form'
     })
     const text = `New Order:\nName: ${formData.name}\nPhone: ${formData.phone}\nProduct: ${formData.product} ${formData.length}\nMessage: ${formData.message}`
-    window.open(`https://wa.me/255716002790?text=${encodeURIComponent(text)}`, '_blank')
+    window.open(`https://wa.me/255716002790?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {

@@ -187,7 +187,11 @@ export default function OrderBuilder() {
     const msg = buildWhatsAppMessage()
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
 
-    window.open(url, '_blank')
+    ;(window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'whatsapp_click', {
+      event_category: 'contact',
+      event_label: 'order_builder'
+    })
+    window.open(url, '_blank', 'noopener,noreferrer')
   }, [customer, items, buildWhatsAppMessage])
 
   const handleGeneratePDF = useCallback(() => {
